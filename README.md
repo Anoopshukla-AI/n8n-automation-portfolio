@@ -1,15 +1,9 @@
-# n8n Automation Portfolio — Anoop Shukla
-<!-- pr-7 -->
-<!-- pr-8 -->
-
-**Senior n8n Developer · Automation Architect · AI Integration Engineer**
-
-> 7 production-grade workflows built to the engineering standards of high-scale SaaS teams. Shared infrastructure, structured observability, HMAC security, circuit-breaker fault tolerance, and modular design — not just automations, but an automation *platform*.
+# ⚡ n8n Automation Portfolio — Enterprise Workflow Platform
 
 [![n8n](https://img.shields.io/badge/n8n-1.0%2B-FF6D5A?style=flat-square&logo=n8n)](https://n8n.io)
 [![OpenAI](https://img.shields.io/badge/GPT--4o-integrated-412991?style=flat-square&logo=openai)](https://openai.com)
-[![Quality](https://img.shields.io/badge/code_quality-FAANG--grade-0EA5E9?style=flat-square)]()
-[![Available](https://img.shields.io/badge/available-within_2_weeks-22C55E?style=flat-square)]()
+[![Quality](https://img.shields.io/badge/Architecture-Enterprise_Grade-0EA5E9?style=flat-square)]()
+[![Status](https://img.shields.io/badge/Status-Production_Ready-22C55E?style=flat-square)]()
 
 ---
 
