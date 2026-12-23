@@ -1,0 +1,27 @@
+{
+  "01_lead_enrichment": {
+    "endpoint": "POST /webhook/v1/leads/ingest",
+    "valid_hot": {"firstName":"Priya","lastName":"Sharma","email":"priya@stripe.com","phone":"+919999999999","jobTitle":"VP Sales","source":"smoke-test","utmMedium":"cpc"},
+    "valid_cold": {"firstName":"Test","lastName":"User","email":"test@smallshop.example","source":"smoke-test"},
+    "invalid_disposable": {"firstName":"Bad","lastName":"Actor","email":"x@mailinator.com","source":"smoke-test"},
+    "invalid_missing": {"email":"only@example.com"},
+    "duplicate_resubmit": "Send valid_hot twice; second run must return same leadId and NOT create a second row/alert (requires stored-idempotency check, see docs/SECURITY_AND_IDEMPOTENCY.md)"
+  },
+  "03_crm_sync": {
+    "endpoint": "POST /webhook/v1/crm/events",
+    "headers": {"x-webhook-signature": "sha256=<HMAC-SHA256(WEBHOOK_SECRET, rawBody)>"},
+    "contact_created": {"event":"contact.created","source":"smoke-test","contact":{"email":"lead@example.com","firstName":"Lead","lastName":"One","company":"Acme","lifecycleStage":"lead"}},
+    "invalid_signature": "Same body with wrong signature must be rejected AUTH_ERROR"
+  },
+  "04_support_ticket_classifier": {
+    "endpoint": "POST /webhook/v1/support/tickets",
+    "p1": {"subject":"URGENT: Production API down","body":"All endpoints returning 503 for 20 minutes","email":"cto@enterprise.example","name":"Enterprise CTO","planType":"enterprise"},
+    "p4": {"subject":"How do I change my avatar?","body":"Cannot find the setting","email":"user@example.com","name":"User","planType":"free"},
+    "legal": {"subject":"Refund demand","body":"I will contact my attorney about a chargeback","email":"angry@example.com","name":"Angry","planType":"pro"}
+  },
+  "02_ai_email_responder": {
+    "note": "Gmail trigger; test by sending mail to the automation inbox",
+    "cases": ["normal support question (expect draft/review, not blind auto-send)", "out-of-office auto-reply (expect LOOP_GUARD discard)", "legal/refund language (expect human review)"]
+  },
+  "05_etl_pipeline": {"note": "Schedule trigger; manual Execute Workflow, then re-run same date to verify no duplicate rows"}
+}
